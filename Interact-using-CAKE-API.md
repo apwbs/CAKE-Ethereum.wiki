@@ -10,6 +10,6 @@ In particular, the 'requests' library will be used. So all the python script wil
 
 
 The API step-by-step guide is divided into these sections:
-- [**Create a new process**](https://github.com/MichaelPlug/CAKE-Ethereum/wiki/Create-a-new-process): how to read the keys of the actors involved in the process and assign the desired roles to them, and creating a new process.
-- [**Cipher message**](https://github.com/MichaelPlug/CAKE-Ethereum/wiki/Cipher-message): how to interact with the SDM server to cipher a new message.
-- [**Decrypt message**](https://github.com/MichaelPlug/CAKE-Ethereum/wiki/Decrypt-message): how to interact with the SKM server to decrypt a message.
+- [**Create a new process**](https://github.com/apwbs/CAKE-Ethereum/wiki/Create-a-new-process): how to read the keys of the actors involved in the process and assign the desired roles to them, and creating a new process.
+- [**Cipher message**](https://github.com/apwbs/CAKE-Ethereum/wiki/Cipher-message): how to interact with the SDM server to cipher a new message.
+- [**Decrypt message**](https://github.com/apwbs/CAKE-Ethereum/wiki/Decrypt-message): how to interact with the SKM server to decrypt a message.
