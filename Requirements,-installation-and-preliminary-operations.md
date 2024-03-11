@@ -64,20 +64,6 @@ Then run `truffle migrate --network mumbai` and wait for the deployment of the c
 It may be necessary to run `npm install dotenv` and `npm i @truffle/hdwallet-provider@1.4.0`.
 
 
-### Contracts deployment
-
-The first thing to do is to deploy the smart contract on the blockchain. 
-To do that, create a [Metamask](https://metamask.io/) wallet and fund an account with some Eth in the Mumbai (Polygon) testnet 
-with one of these: [Mumbai faucet1](https://mumbaifaucet.com/), [Mumbai faucet2](https://faucet.polygon.technology/) . Then obtain an API key for the Mumbai testnet on [Alchemy](https://www.alchemy.com/).
-
-Enter the 'blockchain' folder and create a '.env' file. Put two constants in there:
-1. 'MNEMONIC'=the secret words of the Metamask wallet
-2. 'PROJECT_ID'=the project ID obtained from Infura
-
-After doing this, open a terminal and run `truffle init`. Copy the folders 'contracts' and 'migrations' from the repo
-and also the 'truffle-config.js' file. Modify line 93 with the right API Key and then run `truffle migrate --network mumbai` and wait for the deployment of the 
-contract on chain.
-
 ### Set environment
 After deploying the contract create a file named `.env` in the folder '\CAKE-Ethereum'.
 Open the file with an editor and compile it saving the blockchain address of the smart contract deployed in the previous step like in the example:   
