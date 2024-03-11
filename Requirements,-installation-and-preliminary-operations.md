@@ -35,6 +35,34 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out
 
 and fill in the required data like before. Again keep note of the data entered because it is necessary in the following steps.
 
+### Contracts deployment
+Then, the smart contracts have to be deployed on the blockchain. 
+To do that, create a [Metamask](https://metamask.io/) wallet (tip: if Metamask opens in a small panel on the right hand side of the browser,
+click on the three dots in line on the top-right side of the windows and select `expand view`). Then, activate the `Show test networks` button in the `Select a network` 
+menu you get when clicking on the name of the network (at first the default is `Ethereum Mainnet`) in the top-left side of the Metamask page. 
+You have to add Mumbai testnet. To do this, obtain an API key for the selected testnet from 
+[Alchemy](https://www.alchemy.com/) or from another API_KEY provider. (Tip: use Alchemy for Mumbai)
+
+Then, click on the name of the selected network in the same top-left menu. Click on `add network` and then
+on `add a network manually`. 
+
+For Mumbai testnet fill in with these data: 
+1. Network Name: Mumbai Testnet
+2. New RPC URL: https://polygon-mumbai.g.alchemy.com/v2/your-api-key
+3. Chain ID: 80001
+4. Currency Symbol: MATIC
+5. Block Explorer URL: https://mumbai.polygonscan.com/
+
+Then, fund an account with this faucet: [Mumbai faucet](https://mumbaifaucet.com/)
+
+After this, open a container, enter the 'blockchain' folder and create an '.env' file. Put two constants in there:
+1. 'MNEMONIC'=the secret words of the Metamask wallet
+2. 'PROJECT_ID'=the project ID obtained from the API providers
+
+Then, run `truffle init`. Copy the folders 'contracts' and 'migrations' from the repo and also the 'truffle-config.js' file. 
+Then run `truffle migrate --network mumbai` and wait for the deployment of the contract on chain.
+It may be necessary to run `npm install dotenv` and `npm i @truffle/hdwallet-provider@1.4.0`.
+
 
 ### Contracts deployment
 
