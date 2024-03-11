@@ -1,5 +1,4 @@
 - [Docker container](#docker-container)
-- [Install libraries](#install-libraries)
 - [Generate SSL Certificates](#generate-ssl-certificates)
 - [Contracts deployment](#contracts-deployment)
 - [Set environment](#set-environment)
