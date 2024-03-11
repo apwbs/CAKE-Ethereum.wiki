@@ -1,5 +1,5 @@
 **Contents**
-* [**Home**](https://github.com/MichaelPlug/CAKE-Ethereum/wiki)
+* [**Home**](https://github.com/apwbs/CAKE-Ethereum/wiki)
 * [**Requirements, installation and preliminary operations**](https://github.com/apwbs/CAKE-Ethereum/wiki/Requirements,-installation-and-preliminary-operations)
 * [**Run CAKE locally**](https://github.com/apwbs/CAKE-Ethereum/wiki/Run-CAKE-locally)
 * [**Run CAKE API**](https://github.com/apwbs/CAKE-Ethereum/wiki/Run-CAKE-API)
