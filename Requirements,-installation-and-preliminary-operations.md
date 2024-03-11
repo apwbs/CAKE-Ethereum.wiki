@@ -5,55 +5,35 @@
 - [Set environment](#set-environment)
 
 ### Docker container
-There are two ways to run the system. The first one is to download the corresponding Docker Image for the Ethereum implementation stored at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/martsia/general) with the command `docker pull apwbs/martsia:martsia_ethereum`.
+All these steps are for Linux (Ubuntu) operating system. If you use another OS and have some issues, please do not hesitate to contact `edoardo.marangone@uniroma1.it` for help. 
 
-Otherwise, it is (strongly) recommended to install Docker and create a new image running Ubuntu 18.04 and then start one
-or more containers from that image. To do this, firstly use the DockerFile running `docker build -t image_name PATH_TO_THE_DOCKERFILE/DockerFiles/`
-to create a docker image. Then run `docker run -it -v PATH_TO_CAKE_FOLDER/CAKE-Ethereum/:/CAKE-Ethereum image_name`
-to create a container starting from the image created in the previous step. To run the first instance of a container run
-`docker start container_name`, then run `docker attach container_name`. To run other independent instances of the same container run
-`docker exec -it container_name bin/bash`. Running other instances (from the second on) of the same container with 
-`docker start` and `docker attach` will not make them independent. Every command in one instance will be applied also in the
-other instances. Using `docker exec` you can open as many independent containers as you like.
+The easiest and fastest way to run the system starts with the installation of Docker. Run `curl -fsSL https://get.docker.com -o get-docker.sh` and then `sudo sh get-docker.sh`. Then, 
+run `sudo chmod 666 /var/run/docker.sock`.
+Then, download the corresponding Docker Image for the Ethereum implementation stored 
+at [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general) with the command `docker pull apwbs/cake:cake_ethereum`. Finally, run `git clone https://github.com/apwbs/CAKE-Ethereum/` to clone this repository locally.
 
-### Install libraries
-The following libraries must be installed inside the container: python3.6, [charm](https://github.com/JHUISI/charm), 
-[rsa](https://pypi.org/project/rsa/), [web3](https://web3py.readthedocs.io/en/stable/quickstart.html) (python-version), 
-[python-decouple](https://pypi.org/project/python-decouple/), [truffle](https://trufflesuite.com/docs/truffle/how-to/install/),
-[nodejs and npm](https://nodejs.dev/en/) (recommended node version 16.19.0, npm version 8.19.3), 
-sqlite3 (`python3 -m pip install sqlite3`), ipfs (for local node) run:
-1. `python3.6 -m pip install ipfshttpclient`
-2. `wget https://dist.ipfs.io/go-ipfs/v0.7.0/go-ipfs_v0.7.0_linux-amd64.tar.gz`
-3. `tar -xvzf go-ipfs_v0.7.0_linux-amd64.tar.gz`
-4. `cd go-ipfs`
-5. `sudo bash install.sh`
-6. `ipfs init`
-7. `ipfs daemon` (in another terminal window).
+After that, start one or more containers from that image. To do this, run `docker images` and copy the 'image id' of the cake_ethereum image created at the previous step. Then, 
+run `docker run -it --name cake_ethereum_container -v PATH_TO_REPO_FOLDER/CAKE-Ethereum/:/CAKE-Ethereum image_id` 
+to create a container starting from that image. To run the first instance of a container, once created, run `docker start cake_ethereum_container`, then run 
+`docker attach cake_ethereum_container`. To run other independent instances of the same container run `docker exec -it cake_ethereum_container bash`. 
+Running other instances (from the second on) of the same container with `docker start` and `docker attach` will not make them independent. 
+Every command in one instance will be applied also in the other instances. Using `docker exec` you can open as many independent containers as you like.
 
-If the installation of 'charm' fails, try running these commands: 
-1. `sudo apt-get install libgmp3-dev libssl-dev`
-2. `wget https://crypto.stanford.edu/pbc/files/pbc-0.5.14.tar.gz`
-3. `tar xvf pbc-0.5.14.tar.gz`
-4. `cd pbc-0.5.14`
-5. (`sudo apt-get install flex bison` may be necessary, depending on what you already have on your system)
-6. `./configure`
-7. `make`
-8. `sudo make install`
-9. `pip install sovrin`
+### Generate SSL Certificates
+This step consists in generating the SSL certificates necessary for the communication between the different components of the system. 
+In the `architecture` folder, create a new directory named `Keys` , open a container with `docker start` or with `docker exec`, navigate to that folder and run the following command:
+```python
+openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
+```
 
-If the installation fails again, try these commands too:
-1. `sudo apt-get git`
-2. `sudo apt-get install m4`
-3. `git clone https://github.com/JHUISI/charm.git`
-4. `cd charm`
-5. `sudo ./configure.sh`
-6. `sudo make`
-7. `sudo make install`
-8. `sudo ldconfig`
-9. `sudo -H pip install sovrin`
+Fill in the requested data on the terminal, keep note of the data entered because it is necessary in the following steps.
 
-In order to check if 'charm' is successfully installed, try run `python3` (inside the container) and then `import charm`. 
-If there are no errors displayed, the package is correctly installed.
+Then, run the following command 
+```python
+openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
+```
+
+and fill in the required data like before. Again keep note of the data entered because it is necessary in the following steps.
 
 
 ### Contracts deployment
