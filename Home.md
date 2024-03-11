@@ -4,7 +4,7 @@ Collaborative Process Execution on Blockchain](https://arxiv.org/abs/2207.08484)
 For the impatient: in this [Docker Hub repository](https://hub.docker.com/repository/docker/apwbs/cake/general) you can find readily available Docker Images to play with the Ethereum and Algorand implementations of the CAKE approach!
 
 This GitHub Wiki contains the following pages:
-* [**Home**](https://github.com/apwbs/ChorSIA/wiki): This page.
+* [**Home**](https://github.com/apwbs/CAKE-Ethereum/wiki): This page.
 * [**Requirements, installation and preliminary operations**](https://github.com/apwbs/CAKE-Ethereum/wiki/Requirements,-installation-and-preliminary-operations): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
 * [**Run CAKE locally**](https://github.com/apwbs/CAKE-Ethereum/wiki/Run-CAKE-locally): A step-by-step guide to run CAKE locally.
 * [**Run CAKE API**](https://github.com/apwbs/CAKE-Ethereum/wiki/Run-CAKE-API): A step-by-step guide to run CAKE API locally.
