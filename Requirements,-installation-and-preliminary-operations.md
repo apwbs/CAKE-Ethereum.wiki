@@ -65,13 +65,14 @@ It may be necessary to run `npm install dotenv` and `npm i @truffle/hdwallet-pro
 
 
 ### Set environment
-After deploying the contract create a file named `.env` in the folder '\CAKE-Ethereum'.
+After deploying the contract create a file named `.env` in the `architecture` folder.
 Open the file with an editor and compile it saving the blockchain address of the smart contract deployed in the previous step like in the example:   
 ```python
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
 
-After that, using Metamask or another provider, generate the necessary Ethereum addresses and save their public and private keys in the file. Pay attention to the formatting, the constants associated with the process actors will be in the form 'PRIVATEKEY_NAME' and 'ADDRESS_NAME'.
+After that, using Metamask, generate the necessary addresses for all the actors involved in the process and save their public and private keys in the file. 
+Pay attention to the formatting, the constants associated with the process actors will be in the form 'NAME_PRIVATEKEY' and 'NAME_ADDRESS'.
 
 At the end of this phase the file .env should contain these entries
 
@@ -79,14 +80,14 @@ At the end of this phase the file .env should contain these entries
 
 SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 
-PRIVATEKEY_MANUFACTURER="d468027850adf72a50cacf1275991383c75d6631c33f9ea045cb86ad91f587fa"
-ADDRESS_MANUFACTURER="0x189B9cBd4AfF470aF2C0152f365FC1823d857965"
-PRIVATEKEY_SUPPLIER1="04e9e8efc95ba51d5ab4dd6b4baf160d1dfb8993209718d879c994b8759c148f"
-ADDRESS_SUPPLIER1="0x0a4c79cE84202b03e95B7a692E5D728d83C44c76"
-PRIVATEKEY_SUPPLIER2="978b95db486406a7ebb6c6d14aa49eae3eff9ee6f67a1c76090847e5077e2cc2"
-ADDRESS_SUPPLIER2="0x2B6eD29A95753C3Ad948348e3e7b1A251080Ffb9"
-PRIVATEKEY_CERTIFIER="b52dcaf6c9d81debe964d4e2f0e8d35348b5a990dd8f9ec5c39f4ddb014ce218"
-ADDRESS_CERTIFIER="0x868daB0b8E21EC0a48b726A1ccf25826c78C6d7F"
+MANUFACTURER_PRIVATEKEY="d468027850adf72a50cacf1275991383c75d6631c33f9ea045cb86ad91f587fa"
+MANUFACTURER_ADDRESS="0x189B9cBd4AfF470aF2C0152f365FC1823d857965"
+SUPPLIER1_PRIVATEKEY="04e9e8efc95ba51d5ab4dd6b4baf160d1dfb8993209718d879c994b8759c148f"
+SUPPLIER1_ADDRESS="0x0a4c79cE84202b03e95B7a692E5D728d83C44c76"
+SUPPLIER2_PRIVATEKEY="978b95db486406a7ebb6c6d14aa49eae3eff9ee6f67a1c76090847e5077e2cc2"
+SUPPLIER2_ADDRESS="0x2B6eD29A95753C3Ad948348e3e7b1A251080Ffb9"
+CERTIFIER_PRIVATEKEY="b52dcaf6c9d81debe964d4e2f0e8d35348b5a990dd8f9ec5c39f4ddb014ce218"
+CERTIFIER_ADDRESS="0x868daB0b8E21EC0a48b726A1ccf25826c78C6d7F"
 ```
 
-At the end of this operation it will be necessary to give each address some ETH through the faucet used previously or with the help of transactions.
+At the end of this operation it will be necessary to give each address some funds through the faucets used previously or with the help of transactions from your own addresses.
